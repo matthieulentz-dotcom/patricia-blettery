@@ -1,0 +1,43 @@
+---
+export interface Props {
+  title?: string;
+  description?: string;
+}
+const { title = 'Patricia Blettery', description = 'Journaliste · Auteure · Exploratrice sonore' } = Astro.props;
+---
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content={description} />
+  <title>{title}</title>
+  <link rel="stylesheet" href="/styles/global.css" />
+  <script src="https://identity.netlify.com/v1/netlify-identity-widget.js"></script>
+</head>
+<body>
+  <nav>
+    <a href="/" class="nav-logo">Patricia Blettery</a>
+    <ul class="nav-links">
+      <li><a href="/#articles">Articles</a></li>
+      <li><a href="/#rencontres">Rencontres</a></li>
+      <li><a href="/#bookclub">Book Club</a></li>
+      <li><a href="/#bulles">Bulles Sonores</a></li>
+      <li><a href="/#podcasts">Podcasts</a></li>
+    </ul>
+  </nav>
+
+  <slot />
+
+  <footer>
+    <div>
+      <p class="footer-name">Patricia Blettery</p>
+      <p class="footer-sub">Journaliste · Radio France Internationale</p>
+    </div>
+    <p class="footer-copy">
+      © 2025 Patricia Blettery<br/>
+      <span style="color:#bbb;font-size:.65rem;">Tous droits réservés</span>
+    </p>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,328 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { getCollection } from 'astro:content';
+
+const articles   = (await getCollection('articles')).sort((a,b) => b.data.date.localeCompare(a.data.date));
+const rencontres = await getCollection('rencontres');
+const books      = await getCollection('books');
+const bulles     = await getCollection('bulles');
+const podcasts   = await getCollection('podcasts');
+
+const featured = articles.find(a => a.data.featured) || articles[0];
+const others   = articles.filter(a => a.slug !== featured?.slug).slice(0, 2);
+
+function miniWave(n = 28) {
+  return Array.from({length: n}, (_,i) => {
+    const h = (Math.abs(Math.sin(i * 0.7)) * 0.6 + 0.2) * 20 + 3;
+    return `<span style="height:${h.toFixed(1)}px"></span>`;
+  }).join('');
+}
+function bulleWave(n = 30) {
+  return Array.from({length: n}, (_,i) => {
+    const h = (Math.abs(Math.sin(i * 0.6)) * 0.7 + 0.15) * 20 + 3;
+    return `<span class="bw-bar" style="height:${h.toFixed(1)}px;background:#333"></span>`;
+  }).join('');
+}
+---
+<BaseLayout>
+
+  <!-- ══ HERO ══════════════════════════════════════════ -->
+  <div class="hero-wrap">
+    <div class="hero-text">
+      <p class="hero-label">Journaliste · Auteure · Exploratrice sonore</p>
+      <h1>Un <em>fourre-tout</em><br/>chic pour<br/>les choses vues.</h1>
+      <p class="hero-desc">Textes brefs, sons bruts, rencontres improbables. Un laboratoire personnel où les idées cessent de dériver pour enfin se cristalliser.</p>
+      <a href="#articles" class="hero-cta">
+        Explorer
+        <svg width="16" height="8" viewBox="0 0 16 8" fill="none"><path d="M0 4h14M10 1l4 3-4 3" stroke="currentColor" stroke-width="1.2"/></svg>
+      </a>
+    </div>
+    <div class="hero-image">
+      <!-- Remplacer par : <img src="/images/patricia.jpg" alt="Patricia Blettery"/> -->
+      <div class="hero-image-placeholder">
+        <svg width="64" height="64" viewBox="0 0 64 64" fill="none">
+          <circle cx="32" cy="22" r="12" stroke="#8B6F5E" stroke-width="1.5"/>
+          <path d="M8 58c0-13.3 10.7-24 24-24s24 10.7 24 24" stroke="#8B6F5E" stroke-width="1.5"/>
+        </svg>
+        <span>Photo · Portrait</span>
+      </div>
+      <div class="hero-image-caption">Patricia Blettery</div>
+    </div>
+  </div>
+
+  <!-- ══ ARTICLES ══════════════════════════════════════ -->
+  <section id="articles" class="section-wrap">
+    <div class="section-header">
+      <span class="section-num">01</span>
+      <h2 class="section-title">Articles</h2>
+      <a href="/articles" class="section-link">Tous les articles →</a>
+    </div>
+    <div class="articles-grid">
+      {featured && (
+        <a href={`/articles/${featured.slug}`} class="article-card featured">
+          <div class="article-img">
+            {featured.data.image
+              ? <img src={featured.data.image} alt={featured.data.titre}/>
+              : <div class="img-placeholder">
+                  <svg width="40" height="40" viewBox="0 0 40 40" fill="none"><rect x="4" y="4" width="32" height="28" rx="2" stroke="#8B6F5E" stroke-width="1.2"/><circle cx="13" cy="14" r="3" stroke="#8B6F5E" stroke-width="1.2"/><path d="M4 26l8-7 6 6 5-4 13 11" stroke="#8B6F5E" stroke-width="1.2" stroke-linejoin="round"/></svg>
+                  <span>Illustration ou photo</span>
+                </div>
+            }
+          </div>
+          <div>
+            <p class="article-meta">{featured.data.date} · {featured.data.categorie}</p>
+            <h3 class="article-title">{featured.data.titre}</h3>
+            <p class="article-excerpt">{featured.data.extrait}</p>
+          </div>
+        </a>
+      )}
+      {others.map(a => (
+        <a href={`/articles/${a.slug}`} class="article-card">
+          <div class="article-card-inner">
+            <div class="article-portrait">
+              <svg width="30" height="30" viewBox="0 0 30 30" fill="none"><circle cx="15" cy="10" r="5" stroke="#8B6F5E" stroke-width="1.2"/><path d="M4 28c0-6.1 4.9-11 11-11s11 4.9 11 11" stroke="#8B6F5E" stroke-width="1.2"/></svg>
+            </div>
+            <div>
+              <p class="article-meta">{a.data.date} · {a.data.categorie}</p>
+              <h3 class="article-title">{a.data.titre}</h3>
+              <p class="article-excerpt">{a.data.extrait}</p>
+            </div>
+          </div>
+        </a>
+      ))}
+    </div>
+  </section>
+  <div class="divider"></div>
+
+  <!-- ══ RENCONTRES ════════════════════════════════════ -->
+  <section id="rencontres" class="section-wrap">
+    <div class="section-header">
+      <span class="section-num">02</span>
+      <h2 class="section-title">Rencontres</h2>
+      <a href="/rencontres" class="section-link">Toutes les rencontres →</a>
+    </div>
+    <div class="rencontres-list">
+      {rencontres.map(r => (
+        <a href={`/rencontres/${r.slug}`} class="rencontre-item">
+          <div class="rencontre-portrait">
+            {r.data.portrait
+              ? <img src={r.data.portrait} alt={r.data.titre}/>
+              : <svg width="32" height="32" viewBox="0 0 32 32" fill="none"><circle cx="16" cy="11" r="6" stroke="#8B6F5E" stroke-width="1.2"/><path d="M4 30c0-6.6 5.4-12 12-12s12 5.4 12 12" stroke="#8B6F5E" stroke-width="1.2"/></svg>
+            }
+          </div>
+          <div>
+            <h3 class="rencontre-title">{r.data.titre}</h3>
+            <p class="rencontre-excerpt">{r.data.extrait}</p>
+          </div>
+          <span class="rencontre-tag">{r.data.tag}</span>
+        </a>
+      ))}
+    </div>
+  </section>
+  <div class="divider"></div>
+
+  <!-- ══ BOOK CLUB ══════════════════════════════════════ -->
+  <section id="bookclub" class="section-wrap">
+    <div class="section-header">
+      <span class="section-num">03</span>
+      <h2 class="section-title">Book Club</h2>
+      <a href="/bookclub" class="section-link">Toutes les lectures →</a>
+    </div>
+    <div class="books-grid">
+      {books.map(b => (
+        <a href={`/bookclub/${b.slug}`} class="book-card">
+          <div class="book-cover" style={`background:${b.data.couleur_couverture}`}>
+            <span class="book-spine">{b.data.auteur.split(' ').pop()}</span>
+          </div>
+          <p class="book-author">{b.data.auteur}</p>
+          <h3 class="book-title">{b.data.titre}</h3>
+          <p class="book-note">{b.data.note}</p>
+        </a>
+      ))}
+    </div>
+  </section>
+  <div class="divider"></div>
+
+  <!-- ══ BULLES SONORES ════════════════════════════════ -->
+  <div class="bulles-wrap" id="bulles">
+    <div class="bulles-inner">
+      <div class="section-header">
+        <span class="section-num">04</span>
+        <h2 class="section-title">Bulles Sonores</h2>
+        <a href="/bulles" class="section-link">Toutes les bulles →</a>
+      </div>
+      <div class="bulles-grid">
+        {bulles.map(b => (
+          <div class="bulle-card">
+            <p class="bulle-loc">{b.data.lieu}</p>
+            <h3 class="bulle-title">{b.data.titre}</h3>
+            <p class="bulle-desc">{b.data.description}</p>
+            <div class="bulle-player">
+              <div class="bulle-play" onclick={b.data.fichier_audio ? `toggleBulle('${b.slug}')` : undefined}>
+                <svg viewBox="0 0 10 12"><polygon points="0,0 10,6 0,12"/></svg>
+              </div>
+              <div class="bulle-waveform" set:html={bulleWave()}></div>
+              <span class="bulle-dur">{b.data.duree}</span>
+            </div>
+            {b.data.fichier_audio && <audio id={`audio-${b.slug}`} src={b.data.fichier_audio}></audio>}
+          </div>
+        ))}
+      </div>
+    </div>
+  </div>
+
+  <!-- ══ PODCASTS ═══════════════════════════════════════ -->
+  <div class="podcasts-wrap" id="podcasts">
+    <div class="podcasts-inner">
+      <div class="section-header">
+        <span class="section-num">05</span>
+        <h2 class="section-title">Podcasts & Reportages</h2>
+        <a href="/podcasts" class="section-link">Tous les épisodes →</a>
+      </div>
+
+      <!-- Featured player -->
+      <div class="episode-featured">
+        <div class="ep-featured-text">
+          <span class="ep-badge-featured">À écouter · Inédit</span>
+          <h3 class="ep-featured-title">Entretien — la voix de Patricia</h3>
+          <p class="ep-featured-desc">Un entretien sonore capturé en direct. La voix, le tempo, les silences — avant le montage et le studio.</p>
+          <p class="ep-featured-meta">2 juin 2026 · Enregistrement brut</p>
+        </div>
+        <div>
+          <div class="arte-player">
+            <p class="arte-player-title">« Entretien — Patricia Blettery »</p>
+            <div class="arte-waveform-wrap" id="waveform-wrap">
+              <canvas id="main-waveform"></canvas>
+              <div class="arte-progress" id="arte-progress"></div>
+            </div>
+            <div class="arte-controls">
+              <button class="arte-btn-play" id="main-play-btn" onclick="toggleMainPlayer()">
+                <svg id="play-icon" viewBox="0 0 12 14"><polygon points="0,0 12,7 0,14"/></svg>
+              </button>
+              <span class="arte-time"><span id="current-time">0:00</span> / <span id="total-time">–:––</span></span>
+              <div class="arte-scrubber" id="arte-scrubber" onclick="scrubTo(event)">
+                <div class="arte-scrubber-fill" id="scrubber-fill"></div>
+              </div>
+              <div class="arte-vol">
+                <svg viewBox="0 0 16 14"><path d="M1 5h3l4-4v14l-4-4H1zM11 2a6 6 0 010 10" stroke="currentColor" stroke-width="1.2" fill="none"/></svg>
+                <input type="range" min="0" max="1" step="0.05" value="1" oninput="setVol(this.value)"/>
+              </div>
+            </div>
+          </div>
+          <audio id="main-audio" src="/audio/audio-patricia.mp4" preload="metadata"></audio>
+        </div>
+      </div>
+
+      <!-- Grille épisodes -->
+      <div class="episodes-grid">
+        {podcasts.map(p => (
+          <a href={p.data.lien || `/podcasts/${p.slug}`} class="episode-card" target={p.data.lien ? '_blank' : '_self'}>
+            <span class={`ep-badge ${p.data.badge_type}`}>{p.data.badge}</span>
+            <h3 class="ep-title">{p.data.titre}</h3>
+            <p class="ep-meta">{p.data.meta}</p>
+            <div class="ep-mini-waveform" set:html={miniWave()}></div>
+            <div class="ep-footer">
+              <span class="ep-dur">{p.data.duree}</span>
+              <div class="ep-play-icon">
+                <svg viewBox="0 0 10 12"><polygon points="0,0 10,6 0,12"/></svg>
+              </div>
+            </div>
+          </a>
+        ))}
+      </div>
+    </div>
+  </div>
+
+</BaseLayout>
+
+<script>
+// ── Player principal ───────────────────────────────────
+const audio = document.getElementById('main-audio') as HTMLAudioElement;
+const progressEl = document.getElementById('arte-progress')!;
+const fillEl = document.getElementById('scrubber-fill')!;
+const curTimeEl = document.getElementById('current-time')!;
+const totTimeEl = document.getElementById('total-time')!;
+const playBtn = document.getElementById('main-play-btn')!;
+const playIcon = document.getElementById('play-icon')!;
+
+function fmt(s: number) {
+  const m = Math.floor(s / 60);
+  const ss = Math.floor(s % 60).toString().padStart(2,'0');
+  return `${m}:${ss}`;
+}
+
+async function drawWaveform() {
+  const canvas = document.getElementById('main-waveform') as HTMLCanvasElement;
+  if (!canvas || !audio) return;
+  canvas.style.width = '100%'; canvas.style.height = '72px';
+  const W = canvas.offsetWidth * devicePixelRatio;
+  const H = 72 * devicePixelRatio;
+  canvas.width = W; canvas.height = H;
+  const cx = canvas.getContext('2d')!;
+  try {
+    const ctx = new AudioContext();
+    const resp = await fetch(audio.src);
+    const buf  = await resp.arrayBuffer();
+    const decoded = await ctx.decodeAudioData(buf);
+    const data = decoded.getChannelData(0);
+    const step = Math.ceil(data.length / (W / 2));
+    const amp  = H / 2;
+    for (let i = 0; i < W; i += 2) {
+      let min = 1, max = -1;
+      for (let j = 0; j < step; j++) {
+        const d = data[Math.floor(i/2)*step + j] || 0;
+        if (d < min) min = d; if (d > max) max = d;
+      }
+      cx.fillStyle = 'rgba(139,111,94,0.55)';
+      cx.fillRect(i, (1+min)*amp, 1.5, Math.max(1,(max-min)*amp));
+    }
+    ctx.close();
+  } catch {
+    const amp = H / 2;
+    for (let i = 0; i < W; i += 2) {
+      const v = (Math.abs(Math.sin(i*0.04)) * 0.6 + Math.random() * 0.3) * amp * 0.85;
+      cx.fillStyle = 'rgba(139,111,94,0.5)';
+      cx.fillRect(i, amp - v, 1.5, v * 2);
+    }
+  }
+}
+
+audio?.addEventListener('loadedmetadata', () => {
+  totTimeEl.textContent = fmt(audio.duration);
+  drawWaveform();
+});
+audio?.addEventListener('timeupdate', () => {
+  const pct = (audio.currentTime / audio.duration) * 100 || 0;
+  progressEl.style.width = pct + '%';
+  fillEl.style.width = pct + '%';
+  curTimeEl.textContent = fmt(audio.currentTime);
+});
+audio?.addEventListener('ended', () => {
+  playIcon.innerHTML = '<polygon points="0,0 12,7 0,14"/>';
+});
+document.getElementById('waveform-wrap')?.addEventListener('click', e => {
+  const rect = (e.currentTarget as HTMLElement).getBoundingClientRect();
+  if (audio) audio.currentTime = ((e.clientX - rect.left) / rect.width) * (audio.duration || 0);
+});
+
+(window as any).toggleMainPlayer = () => {
+  if (!audio) return;
+  if (audio.paused) {
+    audio.play();
+    playIcon.innerHTML = '<rect x="1" y="0" width="4" height="14"/><rect x="7" y="0" width="4" height="14"/>';
+  } else {
+    audio.pause();
+    playIcon.innerHTML = '<polygon points="0,0 12,7 0,14"/>';
+  }
+};
+(window as any).scrubTo = (e: MouseEvent) => {
+  const rect = document.getElementById('arte-scrubber')!.getBoundingClientRect();
+  if (audio) audio.currentTime = ((e.clientX - rect.left) / rect.width) * audio.duration;
+};
+(window as any).setVol = (v: number) => { if (audio) audio.volume = v; };
+(window as any).toggleBulle = (slug: string) => {
+  const a = document.getElementById(`audio-${slug}`) as HTMLAudioElement;
+  if (!a) return;
+  a.paused ? a.play() : a.pause();
+};
+</script>

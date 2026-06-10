@@ -1,0 +1,83 @@
+backend:
+  name: git-gateway
+  branch: main
+
+media_folder: "public/images"
+public_folder: "/images"
+
+locale: "fr"
+
+collections:
+
+  - name: "articles"
+    label: "Articles"
+    folder: "src/content/articles"
+    create: true
+    slug: "{{slug}}"
+    fields:
+      - { label: "Titre", name: "titre", widget: "string" }
+      - { label: "Date", name: "date", widget: "date", format: "YYYY-MM-DD" }
+      - label: "Catégorie"
+        name: "categorie"
+        widget: "select"
+        options: ["Chronique", "Réflexion", "Carnet", "Reportage", "Autre"]
+      - { label: "Extrait (résumé court)", name: "extrait", widget: "text" }
+      - { label: "Image de couverture", name: "image", widget: "image", required: false }
+      - { label: "Mettre à la une ?", name: "featured", widget: "boolean", default: false }
+      - { label: "Contenu", name: "body", widget: "markdown" }
+
+  - name: "rencontres"
+    label: "Rencontres"
+    folder: "src/content/rencontres"
+    create: true
+    slug: "{{slug}}"
+    fields:
+      - { label: "Titre", name: "titre", widget: "string" }
+      - { label: "Numéro (I. II. III.)", name: "numero", widget: "string" }
+      - { label: "Tag (ex: Italie · Portrait)", name: "tag", widget: "string" }
+      - { label: "Extrait", name: "extrait", widget: "text" }
+      - { label: "Portrait", name: "portrait", widget: "image", required: false }
+      - { label: "Contenu", name: "body", widget: "markdown" }
+
+  - name: "books"
+    label: "Book Club"
+    folder: "src/content/books"
+    create: true
+    slug: "{{slug}}"
+    fields:
+      - { label: "Auteur", name: "auteur", widget: "string" }
+      - { label: "Titre du livre", name: "titre", widget: "string" }
+      - { label: "Note personnelle (citation courte)", name: "note", widget: "string" }
+      - { label: "Couleur de couverture", name: "couleur_couverture", widget: "color", default: "#E8E0D4" }
+      - { label: "Texte complet (optionnel)", name: "body", widget: "markdown", required: false }
+
+  - name: "bulles"
+    label: "Bulles Sonores"
+    folder: "src/content/bulles"
+    create: true
+    slug: "{{slug}}"
+    fields:
+      - { label: "Titre", name: "titre", widget: "string" }
+      - { label: "Lieu", name: "lieu", widget: "string" }
+      - { label: "Description", name: "description", widget: "text" }
+      - { label: "Durée (ex: 1:32)", name: "duree", widget: "string" }
+      - { label: "Fichier audio", name: "fichier_audio", widget: "file", required: false }
+
+  - name: "podcasts"
+    label: "Podcasts & Reportages"
+    folder: "src/content/podcasts"
+    create: true
+    slug: "{{slug}}"
+    fields:
+      - { label: "Titre", name: "titre", widget: "string" }
+      - { label: "Badge (ex: RFI · Reportage)", name: "badge", widget: "string" }
+      - label: "Type"
+        name: "badge_type"
+        widget: "select"
+        options:
+          - { label: "RFI", value: "rfi" }
+          - { label: "Projet personnel", value: "perso" }
+          - { label: "En cours", value: "wip" }
+      - { label: "Sous-titre / contexte", name: "meta", widget: "string" }
+      - { label: "Durée (ex: 18 min)", name: "duree", widget: "string" }
+      - { label: "Lien externe (si hébergé ailleurs)", name: "lien", widget: "string", required: false }

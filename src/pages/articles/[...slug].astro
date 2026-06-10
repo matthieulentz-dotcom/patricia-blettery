@@ -1,0 +1,25 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { getCollection } from 'astro:content';
+
+export async function getStaticPaths() {
+  const articles = await getCollection('articles');
+  return articles.map(a => ({ params: { slug: a.slug }, props: { article: a } }));
+}
+
+const { article } = Astro.props;
+const { Content } = await article.render();
+---
+<BaseLayout title={`${article.data.titre} — Patricia Blettery`}>
+  <article class="article-page">
+    <div class="article-page-header">
+      <p class="article-page-meta">{article.data.date} · {article.data.categorie}</p>
+      <h1 class="article-page-title">{article.data.titre}</h1>
+    </div>
+    {article.data.image && <img class="article-page-img" src={article.data.image} alt={article.data.titre}/>}
+    <div class="article-body">
+      <Content />
+    </div>
+    <a href="/#articles" class="article-back">← Retour aux articles</a>
+  </article>
+</BaseLayout>
